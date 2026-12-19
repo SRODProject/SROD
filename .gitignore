@@ -13,3 +13,4 @@ test-results/
 *.key
 .DS_Store
 *.tsbuildinfo
+supabase/.temp/

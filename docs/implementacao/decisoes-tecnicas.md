@@ -1,4 +1,5 @@
 # Decisões técnicas locais UI-12-01
+
 - Monólito Next App Router, npm e limites de módulo conforme AT-001–022. Não adotar Prisma, microserviços, store global nem biblioteca de movimento adicional.
 - Somente landing page técnica sem acesso a dados; evitar implementar login ou dashboard prematuros.
 - Tokens CSS primitivos/semânticos e movimento apenas em fundação; UI-12-04 responsável por Design System completo.

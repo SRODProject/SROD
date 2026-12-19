@@ -1,5 +1,8 @@
 docs/SROD-DOC-*.md
+AGENTS.md
+README.md
 package-lock.json
 .next/
 node_modules/
 coverage/
+next-env.d.ts

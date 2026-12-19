@@ -1,1 +1,8 @@
-:root { --button-min-height: 44px; --field-min-height: 44px; --table-row-min-height: 44px; --button-radius: var(--radius-md); --field-radius: var(--radius-md); --card-radius: var(--radius-lg); }
+:root {
+  --button-min-height: 44px;
+  --field-min-height: 44px;
+  --table-row-min-height: 44px;
+  --button-radius: var(--radius-md);
+  --field-radius: var(--radius-md);
+  --card-radius: var(--radius-lg);
+}
