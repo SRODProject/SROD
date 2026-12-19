@@ -1,0 +1,1 @@
+-- UI-12-01: nenhum cadastro, identidade ou dado real; seed intencionalmente vazio.

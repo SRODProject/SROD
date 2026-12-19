@@ -1,0 +1,2 @@
+# Configuração mínima local, sem vínculos a projeto remoto ou banco produtivo.
+project_id = "srod-local"

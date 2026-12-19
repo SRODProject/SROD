@@ -1,0 +1,5 @@
+:root { --motion-duration-none: 0ms; --motion-duration-fast: 150ms; --motion-duration-normal: 250ms; --motion-duration-context: 350ms; --motion-duration-transfer: 500ms;
+ --motion-ease-enter: ease-out; --motion-ease-exit: ease-in; --motion-ease-move: ease-in-out; --motion-ease-linear: linear;
+ --motion-micro: var(--motion-duration-fast); --motion-panel: var(--motion-duration-normal); --motion-inspect: var(--motion-duration-context); --motion-operational: var(--motion-duration-transfer); }
+@media (prefers-reduced-motion: reduce) { :root:not([data-motion]) { --motion-micro: 0ms; --motion-panel: 0ms; --motion-inspect: 0ms; --motion-operational: 0ms; } }
+[data-motion="reduced"], [data-motion="off"] { --motion-micro: 0ms; --motion-panel: 0ms; --motion-inspect: 0ms; --motion-operational: 0ms; }
