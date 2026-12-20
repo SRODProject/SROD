@@ -48,7 +48,7 @@ Os casos EV-UI01-005 a EV-UI01-009 são registros históricos da tentativa inici
 | Caso        | Comando ou verificação              | Resultado observado                                                            | Estado TH-008 |
 | ----------- | ----------------------------------- | ------------------------------------------------------------------------------ | ------------- |
 | EV-UI04-001 | Chromium + Playwright Playground    | tema escuro, densidade confortável, texto 150%, movimento off e viewport 320px | APROVADO      |
-| EV-UI04-002 | Screenshot                          | SHA-256 `95259c9997cbdae1ee0c3fdb907690be63259c18d74bc49dd526a1e71614a11a`     | APROVADO      |
+| EV-UI04-002 | Screenshot                          | SHA-256 `ef21de39a5adcc59c74f1139397fe5ca15f7ef3ad38186c08be8c0122c759418`     | APROVADO      |
 | EV-UI04-003 | `npm run test:e2e`                  | 1 teste Chromium aprovado                                                      | APROVADO      |
 | EV-UI04-004 | `npm run db:test`                   | migrations UI-12-02/03/04 e 24 casos SQL aprovados                             | APROVADO      |
 | EV-UI04-005 | `npm run verify`                    | lint, tipos, unit tests, build e integridade documental aprovados              | APROVADO      |
