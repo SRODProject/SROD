@@ -416,6 +416,117 @@ input:focus-visible {
   padding: var(--space-3);
   background: var(--color-surface-container);
 }
+.srod-table-wrap,
+.srod-filter-bar,
+.srod-search,
+.srod-list,
+.srod-menu,
+.srod-accordion,
+.srod-breadcrumbs,
+.srod-popover,
+.srod-notification,
+.srod-form,
+.srod-chart {
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+}
+.srod-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+}
+.srod-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.srod-table th,
+.srod-table td {
+  min-height: var(--table-row-min-height);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-3);
+  text-align: left;
+}
+.srod-table th {
+  background: var(--color-surface-container-low);
+}
+.srod-filter-bar,
+.srod-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+.srod-list,
+.srod-breadcrumbs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.srod-list li {
+  min-height: 44px;
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-3);
+}
+.srod-menu,
+.srod-popover {
+  position: relative;
+  display: inline-block;
+}
+.srod-menu [role='menu'],
+.srod-popover [role='dialog'] {
+  position: absolute;
+  z-index: var(--z-popover);
+  min-width: 12rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  padding: var(--space-2);
+  box-shadow: var(--shadow-md);
+}
+.srod-menu [role='menu'] button {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  text-align: left;
+}
+.srod-accordion button {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-primary);
+  text-align: left;
+}
+.srod-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.srod-notification {
+  display: grid;
+  gap: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+}
+.srod-form {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 48rem;
+  padding: var(--panel-padding);
+  border: 1px solid var(--color-border);
+}
+.srod-chart {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--panel-padding);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
 .srod-empty,
 .srod-error-state {
   display: grid;
