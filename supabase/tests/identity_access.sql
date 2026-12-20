@@ -1,6 +1,6 @@
 begin;
 
-select plan(12);
+select plan(15);
 
 do $$
 declare
@@ -35,8 +35,12 @@ select is(
 set local role authenticated;
 set local request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111';
 
+create temp table ui1203_session(value jsonb);
+insert into ui1203_session
+select public.begin_srod_session('11111111-1111-4111-8111-111111111111');
+
 select is(
-  public.begin_srod_session('11111111-1111-4111-8111-111111111111') is not null,
+  (select value->>'sessionIdentifier' is not null from ui1203_session),
   true,
   'conta sintética pode iniciar sessão'
 );
@@ -54,7 +58,27 @@ select is(
 );
 
 select is(
-  public.revoke_srod_session('11111111-1111-4111-8111-111111111111'),
+  public.set_srod_preference('theme', '"dark"'::jsonb),
+  '"dark"'::jsonb,
+  'conta autenticada persiste preferência aprovada'
+);
+
+select is(
+  public.get_srod_preferences()->>'theme',
+  'dark',
+  'preferência é recuperada pela mesma conta'
+);
+
+select is(
+  public.restore_srod_preferences('theme'),
+  '{}'::jsonb,
+  'restauração individual remove preferência aprovada'
+);
+
+select is(
+  public.revoke_srod_session(
+    (select (value->>'sessionIdentifier')::uuid from ui1203_session)
+  ),
   true,
   'proprietário revoga sua sessão'
 );
@@ -64,6 +88,7 @@ select is(
   false,
   'permissão deixa de valer após revogação'
 );
+
 
 select throws_ok(
   $$select public.record_confirmed_event(

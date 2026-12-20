@@ -6,3 +6,31 @@
   --field-radius: var(--radius-md);
   --card-radius: var(--radius-lg);
 }
+
+:root {
+  --button-filled-bg: var(--color-primary);
+  --button-filled-fg: var(--color-on-primary);
+  --button-danger-bg: var(--color-error);
+  --button-danger-fg: var(--color-on-error);
+  --button-radius: var(--radius-md);
+  --button-padding-x: var(--space-4);
+  --field-bg: var(--color-surface);
+  --field-fg: var(--color-text-primary);
+  --field-border: var(--color-border-strong);
+  --field-radius: var(--radius-md);
+  --field-height: var(--control-min-height);
+  --field-padding-x: var(--space-3);
+  --selection-size: 20px;
+  --selection-hit-area: 44px;
+  --selection-checked: var(--color-secondary);
+  --selection-mark: var(--color-on-secondary);
+  --badge-radius: var(--radius-full);
+  --overlay-scrim: var(--color-overlay);
+  --overlay-radius-modal: var(--radius-xl);
+  --overlay-shadow-modal: var(--shadow-xl);
+  --drawer-shadow: var(--shadow-lg);
+  --drawer-width: 40rem;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-color: var(--color-focus);
+}

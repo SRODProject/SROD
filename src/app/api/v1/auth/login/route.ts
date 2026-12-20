@@ -45,7 +45,7 @@ export async function POST(request: Request) {
         { status: 401 },
       );
     }
-    const { error: sessionError } = await supabase.rpc('begin_srod_session', {
+    const { data: sessionResult, error: sessionError } = await supabase.rpc('begin_srod_session', {
       p_auth_identifier: data.user.id,
     });
     if (sessionError) {
@@ -55,7 +55,20 @@ export async function POST(request: Request) {
         { status: 403 },
       );
     }
-    return NextResponse.json({ kind: 'confirmed', accountId: data.user.id });
+    const response = NextResponse.json({ kind: 'confirmed', accountId: data.user.id });
+    const sessionIdentifier =
+      typeof sessionResult === 'object' && sessionResult !== null
+        ? (sessionResult as { sessionIdentifier?: unknown }).sessionIdentifier
+        : null;
+    if (typeof sessionIdentifier === 'string') {
+      response.cookies.set('srod_session_id', sessionIdentifier, {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+        path: '/',
+      });
+    }
+    return response;
   } catch {
     return NextResponse.json(
       { code: 'UNAVAILABLE', message: 'O serviço de autenticação está indisponível.' },

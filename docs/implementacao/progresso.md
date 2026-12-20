@@ -24,3 +24,12 @@
 - Validado: pgTAP com identidade/perfil/sessão/revogação; login inválido/válido real no Supabase local; logout; redirecionamento de rota protegida; Vitest; build; lint; tipos; segredos; hashes.
 - Não implementado: interfaces administrativas completas, calendário/turnos, eventos/SSE e funcionalidades operacionais posteriores.
 - Próxima unidade disponível: UI-12-04 após conclusão desta auditoria; UI-12-05 depende ainda de UI-12-04 e UI-12-03.
+
+# UI-12-04 — Estado de implementação
+
+- Estado: **implementada e validada tecnicamente em ambiente local; persistência de preferências integrada à identidade da UI-12-03**.
+- Dependência de entrada: UI-12-01, UI-12-02 e UI-12-03 disponíveis na base local.
+- Implementado: tokens ampliados, temas claro/escuro/automático, densidades, escala textual, modos de movimento, componentes fundamentais, estados, sobreposições, tabs, Playground isolado e persistência de preferências por conta.
+- Evidência visual: Chromium headless em resolução Desktop e viewport 320px; captura escura em `docs/implementacao/evidencias/ui1204-playground-dark.png`.
+- Limitação: Safari real, NVDA/Narrador/VoiceOver/Orca reais e homologação institucional permanecem pendentes P07/P08/P09.
+- Próxima unidade disponível: UI-12-05 após auditoria final desta unidade.

@@ -28,3 +28,18 @@
   --motion-inspect: 0ms;
   --motion-operational: 0ms;
 }
+
+:root {
+  --motion-distance-xs: 4px;
+  --motion-distance-sm: 8px;
+  --motion-distance-md: 16px;
+  --motion-scale-rest: 1;
+  --motion-scale-enter: 0.98;
+  --motion-scale-pressed: 0.98;
+  --motion-opacity-hidden: 0;
+  --motion-opacity-visible: 1;
+  --motion-delay-none: 0ms;
+  --motion-stagger-none: 0ms;
+  --motion-reject: var(--motion-duration-fast);
+  --motion-external: var(--motion-duration-fast);
+}

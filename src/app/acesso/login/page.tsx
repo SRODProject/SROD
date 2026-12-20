@@ -1,3 +1,4 @@
+import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createAuthServerClient, createAuthServiceClient } from '@/server/auth/supabase';
 
@@ -29,9 +30,21 @@ async function login(formData: FormData) {
       redirect('/acesso/login?erro=credenciais');
     }
 
-    await supabase.rpc('begin_srod_session', {
+    const { data: sessionResult } = await supabase.rpc('begin_srod_session', {
       p_auth_identifier: data.user.id,
     });
+    const sessionIdentifier =
+      typeof sessionResult === 'object' && sessionResult !== null
+        ? (sessionResult as { sessionIdentifier?: unknown }).sessionIdentifier
+        : null;
+    if (typeof sessionIdentifier === 'string') {
+      (await cookies()).set('srod_session_id', sessionIdentifier, {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+        path: '/',
+      });
+    }
   } catch {
     redirect('/acesso/login?erro=indisponivel');
   }

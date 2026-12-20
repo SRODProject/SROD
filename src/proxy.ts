@@ -3,6 +3,12 @@ import { createServerClient, type SetAllCookies } from '@supabase/ssr';
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
+  if (
+    process.env.NODE_ENV === 'production' &&
+    request.nextUrl.pathname.startsWith('/dev/playground')
+  ) {
+    return NextResponse.redirect(new URL('/', request.url));
+  }
   response.headers.set('x-srod-auth-proxy', 'executed');
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -39,5 +45,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/srod/:path*', '/admin/:path*'],
+  matcher: ['/srod/:path*', '/admin/:path*', '/dev/playground', '/dev/playground/:path*'],
 };

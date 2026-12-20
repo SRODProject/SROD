@@ -212,7 +212,7 @@ create or replace function srod_identity.resolve_permission(
 )
 returns boolean
 language plpgsql
-stable
+volatile
 security definer
 set search_path = pg_catalog, srod_identity
 as $$
@@ -228,6 +228,12 @@ begin
   if not srod_identity.session_is_valid(v_account_id) then
     return false;
   end if;
+
+  update srod_identity.sessao
+  set ultimo_acesso = now()
+  where conta_id = v_account_id
+    and revogado_em is null
+    and expira_em > now();
 
   select exists (
     select 1
@@ -282,6 +288,7 @@ as $$
 declare
   v_account_id bigint;
   v_session_id bigint;
+  v_session_identifier uuid;
 begin
   v_account_id := srod_identity.current_account_id();
   if v_account_id is null then
@@ -290,12 +297,13 @@ begin
   if p_auth_identifier <> auth.uid() then
     raise exception 'SROD_SESSION_IDENTITY_MISMATCH';
   end if;
+  v_session_identifier := gen_random_uuid();
 
   insert into srod_identity.sessao(
     conta_id, identificador_auth, inicio, expira_em, ultimo_acesso
   ) values (
     v_account_id,
-    gen_random_uuid(),
+    v_session_identifier,
     now(),
     now() + interval '12 hours',
     now()
@@ -306,6 +314,7 @@ begin
     'kind', 'confirmed',
     'accountId', v_account_id::text,
     'sessionId', v_session_id::text,
+    'sessionIdentifier', v_session_identifier::text,
     'expiresAt', (now() + interval '12 hours')
   );
 end;
@@ -350,6 +359,7 @@ begin
   update srod_identity.sessao s
   set revogado_em = now()
   where s.conta_id = v_account_id
+    and s.identificador_auth = p_session_identifier
     and s.revogado_em is null;
   get diagnostics v_revoked = row_count;
   return v_revoked = 1;

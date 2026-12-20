@@ -18,3 +18,7 @@
 | UI-12-03 / AT-073 / CT-AT-07                | RLS e função pública restrita                                              | anon negado em contas, sessões, RPC e dados diretos                    |
 | UI-12-03 / CT-13-SEC-001–004 / TH-070       | supabase/tests/identity_access.sql                                         | perfil, sessão, revogação e ausência de privilégio anon testados       |
 | UI-12-03 / AT-070–074 / TH-072–074          | login/logout/recover/proxy.ts, Supabase Auth real local                    | login real, cookie SSR, logout e proteção anônima validados            |
+| UI-12-04 / DS-001–020 / AT-090–092          | src/design-system/tokens, src/design-system/ui                             | tokens, componentes, estados, foco e tokens de movimento implementados |
+| UI-12-04 / RF-097–101 / MOT-020–021         | provider, migration preferences, Playground                                | temas, densidade, texto, movimento e restauração rastreados            |
+| UI-12-04 / CT-AT-11 / CT-13-UI-001          | tests/unit/design-system.test.tsx, tests/e2e/playground.spec.ts            | Chromium, responsividade, teclado básico e componentes validados       |
+| UI-12-04 / EV-UI04-001                      | docs/implementacao/evidencias/ui1204-playground-dark.png                   | captura real escura e 320px; visual sem homologação institucional      |

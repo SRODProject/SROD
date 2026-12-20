@@ -15,3 +15,6 @@
 - **UI-12-03/P01:** não bloqueia esta parcela; DOC-04 já é consultado como fonte de PER da unidade.
 - **UI-12-03/P05/P07/P09:** não bloqueiam testes sintéticos locais; permanecem para homologação, produção, fidelidade histórica e dados reais.
 - **UI-12-03/P08:** validações locais concluídas para identidade/acesso; carga, concorrência ampliada e browser Safari real permanecem para UI-12-14.
+- **UI-12-04/P04:** persistência de preferências usa identidade/sessão da UI-12-03; autoridade externa e matriz institucional completa continuam fora da conclusão visual local.
+- **UI-12-04/P07:** persistência dos fundamentos DS/MOT implementada; fidelidade histórica, tecnologias assistivas reais e browser Safari permanecem pendentes.
+- **UI-12-04/P08:** testes Vitest, Playwright, build, SQL e produção de Playground executados localmente; homologação de navegadores, acessibilidade assistiva e carga permanece aberta.

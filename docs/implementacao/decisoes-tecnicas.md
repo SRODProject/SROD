@@ -12,3 +12,6 @@
 - UI-12-03: login por nome resolve e-mail no servidor e mantém resposta comparável para inexistente/inválido; recuperação não revela existência.
 - UI-12-03: sessão técnica usa limite absoluto de 12 horas e inatividade de 60 minutos; logout revoga sessões da conta local.
 - UI-12-03: perfil ADM não herda autorização operacional; PER negativa prevalece; N/NA não são concessões.
+- UI-12-04: temas claro, escuro e automático, densidades compacta/padrão/confortável, escala 100–150% e modos padrão/reduzido/desativado são as únicas preferências visuais permitidas.
+- UI-12-04: Playground é válido apenas em desenvolvimento; produção redireciona `/dev/playground` para `/`.
+- UI-12-04: nenhum componente novo cria autorização, estado de negócio, métrica ou preferência.
