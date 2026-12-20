@@ -29,7 +29,7 @@ Os casos EV-UI01-005 a EV-UI01-009 são registros históricos da tentativa inici
 | ----------- | ------------------------------------------------------------ | ------------------------------------------------------------------ | ------------- |
 | EV-UI02-001 | `npm run db:reset`                                           | Banco recreado; migration 20261219000001 aplicada; seed vazio      | APROVADO      |
 | EV-UI02-002 | `npm run db:test`                                            | pgTAP: 9 testes aprovados, replay, conflito, imutabilidade e RLS   | APROVADO      |
-| EV-UI02-003 | `npm run test`                                               | 2 arquivos, 3 testes Vitest aprovados                              | APROVADO      |
+| EV-UI02-003 | `npm run test`                                               | 2 arquivos, 4 testes Vitest aprovados                              | APROVADO      |
 | EV-UI02-004 | `npm run verify`                                             | formatação, lint, tipos, fronteiras, segredos, docs, testes, build | APROVADO      |
 | EV-UI02-005 | Probe HTTP local: tabela privada, RPC anon, RPC service_role | tabela 404; RPC anon 401; RPC service_role 200                     | APROVADO      |
 | EV-UI02-006 | `npm audit --audit-level=high`                               | 0 vulnerabilidades                                                 | APROVADO      |
