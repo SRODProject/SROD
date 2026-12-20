@@ -21,3 +21,19 @@ A UI-12-01 está tecnicamente encerrada em ambiente local. A UI-12-02 implementa
 
 ## Segurança e fronteiras
 `src/app` apresenta apenas conteúdo técnico inicial. Regras em `src/modules/<proprietario>`; `src/shared` só contratos transversais; `src/server` somente servidor; `src/design-system` tokens e apresentação. Comandos de negócio, banco e acesso exigem unidades posteriores e regras específicas. Sem implantação de produção.
+
+## Conferência visual do Playground
+No GitHub Codespaces:
+
+```bash
+npm ci
+npm run dev
+```
+
+Abra a porta 3000 encaminhada pelo Codespaces e acesse:
+
+```text
+/dev/playground
+```
+
+O Playground contém o inventário dos 45 componentes fundamentais DS-B01–B21 e DS-C01–C24, temas, densidades, 100–150% de texto e modos padrão/reduzido/desativado. A rota é disponível somente em desenvolvimento; builds de produção não incluem seus arquivos nem strings operacionais.

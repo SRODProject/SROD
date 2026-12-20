@@ -21,4 +21,5 @@
 | UI-12-04 / DS-001–020 / AT-090–092          | src/design-system/tokens, src/design-system/ui                             | tokens, componentes, estados, foco e tokens de movimento implementados |
 | UI-12-04 / RF-097–101 / MOT-020–021         | provider, migration preferences, Playground                                | temas, densidade, texto, movimento e restauração rastreados            |
 | UI-12-04 / CT-AT-11 / CT-13-UI-001          | tests/unit/design-system.test.tsx, tests/e2e/playground.spec.ts            | Chromium, responsividade, teclado básico e componentes validados       |
+| UI-12-04 / DS-B01–B21 / DS-C01–C24          | src/design-system/ui/index.ts, src/design-system/playground/Playground.tsx | inventário executável dos 45 componentes fundamentais                  |
 | UI-12-04 / EV-UI04-001                      | docs/implementacao/evidencias/ui1204-playground-dark.png                   | captura real escura e 320px; visual sem homologação institucional      |

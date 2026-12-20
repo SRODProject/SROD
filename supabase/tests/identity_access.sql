@@ -1,16 +1,18 @@
 begin;
 
-select plan(15);
+select plan(18);
 
 do $$
 declare
   v_col uuid := '11111111-1111-4111-8111-111111111111';
   v_sup uuid := '22222222-2222-4222-8222-222222222222';
   v_adm uuid := '33333333-3333-4333-8333-333333333333';
+  v_adm_two uuid := '44444444-4444-4444-8444-444444444444';
 begin
   perform srod_identity.admin_seed_synthetic(v_col, 'col.synthetic.test', 'COL');
   perform srod_identity.admin_seed_synthetic(v_sup, 'sup.synthetic.test', 'SUP');
   perform srod_identity.admin_seed_synthetic(v_adm, 'adm.synthetic.test', 'ADM');
+  perform srod_identity.admin_seed_synthetic(v_adm_two, 'adm.two.synthetic.test', 'ADM');
 end;
 $$;
 
@@ -31,6 +33,60 @@ select is(
   true,
   'login por nome não confirma conta inexistente em auth'
 );
+
+insert into srod_identity.ajuste_permissao(
+  conta_id,
+  permissao_id,
+  efeito,
+  concedente_id,
+  motivo
+)
+select
+  adm.id,
+  pm.id,
+  'PERMITIR',
+  adm.id,
+  'teste sintético local'
+from srod_identity.conta adm
+join srod_identity.permissao pm on pm.codigo = 'PER-003'
+where adm.auth_id = '33333333-3333-4333-8333-333333333333';
+
+create temp table ui1203_admin_ids(
+  primary_id bigint,
+  additional_id bigint
+);
+insert into ui1203_admin_ids(primary_id, additional_id)
+select
+  (select id from srod_identity.conta where auth_id = '33333333-3333-4333-8333-333333333333'),
+  (select id from srod_identity.conta where auth_id = '44444444-4444-4444-8444-444444444444');
+grant select on table ui1203_admin_ids to authenticated;
+
+set local role authenticated;
+set local request.jwt.claim.sub = '33333333-3333-4333-8333-333333333333';
+
+select is(
+  public.begin_srod_session('33333333-3333-4333-8333-333333333333') is not null,
+  true,
+  'conta ADM sintética inicia sessão'
+);
+
+select is(
+  public.disable_srod_account(
+    (select additional_id from ui1203_admin_ids)
+  ),
+  true,
+  'ADM desativa conta adicional sem autoelevação'
+);
+
+select is(
+  public.disable_srod_account(
+    (select primary_id from ui1203_admin_ids)
+  ),
+  false,
+  'conta não pode desativar a si própria'
+);
+
+reset role;
 
 set local role authenticated;
 set local request.jwt.claim.sub = '11111111-1111-4111-8111-111111111111';

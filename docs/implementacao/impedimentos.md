@@ -18,3 +18,5 @@
 - **UI-12-04/P04:** persistência de preferências usa identidade/sessão da UI-12-03; autoridade externa e matriz institucional completa continuam fora da conclusão visual local.
 - **UI-12-04/P07:** persistência dos fundamentos DS/MOT implementada; fidelidade histórica, tecnologias assistivas reais e browser Safari permanecem pendentes.
 - **UI-12-04/P08:** testes Vitest, Playwright, build, SQL e produção de Playground executados localmente; homologação de navegadores, acessibilidade assistiva e carga permanece aberta.
+- **UI-12-04/Dependências UI-12-03:** última conta protegida por RPC, assistência sem session del actor, desativação/revogação administrativa e seed local com testes reais executados; P05/P07/P09 continuam externas.
+- **UI-12-04/P07/P08/P09:** fidelidade histórica, Safari, tecnologias assistivas, homologação visual e dados reais permanecem pendentes; não bloqueiam a conferência local do Playground.

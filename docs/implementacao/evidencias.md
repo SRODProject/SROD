@@ -45,11 +45,17 @@ Os casos EV-UI01-005 a EV-UI01-009 são registros históricos da tentativa inici
 | EV-UI03-006 | `npm run test`                                    | 7 testes Vitest aprovados                                                       | APROVADO      |
 | EV-UI03-007 | `npm run verify` e `npm audit --audit-level=high` | formatação, lint, tipos, fronteiras, docs, build e 0 vulnerabilidades           | APROVADO      |
 
-| Caso        | Comando ou verificação              | Resultado observado                                                            | Estado TH-008 |
-| ----------- | ----------------------------------- | ------------------------------------------------------------------------------ | ------------- |
-| EV-UI04-001 | Chromium + Playwright Playground    | tema escuro, densidade confortável, texto 150%, movimento off e viewport 320px | APROVADO      |
-| EV-UI04-002 | Screenshot                          | SHA-256 `21cd571a0a56136885f3b5a440d31cbfa789f7c57262ec26c8ab82510a58b79f`     | APROVADO      |
-| EV-UI04-003 | `npm run test:e2e`                  | 1 teste Chromium aprovado                                                      | APROVADO      |
-| EV-UI04-004 | `npm run db:test`                   | migrations UI-12-02/03/04 e 24 casos SQL aprovados                             | APROVADO      |
-| EV-UI04-005 | `npm run verify`                    | lint, tipos, unit tests, build e integridade documental aprovados              | APROVADO      |
-| EV-UI04-006 | Production server `/dev/playground` | HTTP 307 redirecionamento para `/`                                             | APROVADO      |
+| Caso        | Comando ou verificação              | Resultado observado                                                                                   | Estado TH-008 |
+| ----------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------- |
+| EV-UI04-001 | Chromium + Playwright Playground    | tema escuro, densidade confortável, texto 150%, movimento off e viewport 320px                        | APROVADO      |
+| EV-UI04-002 | Screenshot 1280px                   | SHA-256 `0862f4d59e2121191b21d21ff8f30a22a02865969e7d357c8bb57136020250f5`                            | APROVADO      |
+| EV-UI04-003 | `npm run test:e2e`                  | 1 teste Chromium aprovado; 45 componentes no inventário; 320px sem overflow                           | APROVADO      |
+| EV-UI04-004 | `npm run db:test`                   | migrations UI-12-02/03/04 e 27 casos SQL aprovados                                                    | APROVADO      |
+| EV-UI04-005 | `npm run verify`                    | lint, tipos, unit tests, build e integridade documental aprovados                                     | APROVADO      |
+| EV-UI04-006 | Production server `/dev/playground` | HTTP 307 redirecionamento para `/`                                                                    | APROVADO      |
+| EV-UI04-007 | Screenshot 1920x1080                | SHA-256 `10be298ea215a7157f2b323e29c914813a27c03737dc6cff205b01404abb97a9`                            | APROVADO      |
+| EV-UI04-008 | Screenshot 320x720                  | SHA-256 `7df52156e3826941ce16dca4263856f818c35aad7063ad53cef580c7b161ed70`                            | APROVADO      |
+| EV-UI04-009 | Inventário DS-B/C                   | 21 componentes básicos + 24 compostos = 45; todos listados no Playground                              | APROVADO      |
+| EV-UI04-010 | Isolamento do bundle                | strings Playground ausentes de `.next/static` em build de produção                                    | APROVADO      |
+| EV-UI04-011 | Dependências UI-12-03               | última conta protegida; ADM adicional desativado; auto desativação negada; sessões/revogação testadas | APROVADO      |
+| EV-UI04-012 | Seed sintético local                | seed bloqueado fora de localhost/127.0.0.1; contas criadas/reutilizadas localmente                    | APROVADO      |

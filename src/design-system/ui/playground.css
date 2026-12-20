@@ -18,3 +18,48 @@
   gap: var(--content-gap);
   margin-block: var(--space-4);
 }
+
+@media (max-width: 640px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .srod-playground {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 12px;
+    overflow-x: hidden;
+  }
+  .srod-playground section {
+    min-width: 0;
+    padding: 12px;
+  }
+  .srod-playground__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .srod-table-wrap,
+  .srod-search,
+  .srod-filter-bar,
+  .srod-toolbar {
+    max-width: 100%;
+  }
+  .srod-toolbar {
+    flex-wrap: wrap;
+  }
+  .srod-toolbar > * {
+    max-width: 100%;
+  }
+  .srod-playground button,
+  .srod-playground .srod-button {
+    max-width: 100%;
+  }
+  .srod-toast {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    max-width: calc(100vw - 16px);
+  }
+}

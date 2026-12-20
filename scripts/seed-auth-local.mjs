@@ -3,6 +3,10 @@ import { randomBytes } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? 'http://127.0.0.1:54321';
+const isLocalUrl = /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?(?:\/|$)/i.test(url);
+if (!isLocalUrl) {
+  throw new Error('Synthetic seed is allowed only for localhost or 127.0.0.1');
+}
 const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!serviceRoleKey) {
   throw new Error('SUPABASE_SERVICE_ROLE_KEY is required for synthetic local seed');
