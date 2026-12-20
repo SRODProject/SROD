@@ -24,3 +24,13 @@ Ambiente de execução: contêiner local isolado; data 2026-12-19; nenhum servi�
 | EV-UI01-018 | Auditoria Git final e hashes normativos                                                                                                              | Worktree limpo; `main` preservada em commit estável; branch curta `impl/ui-12-01-fundacao`; 15 hashes aprovados           | APROVADO                                            |
 
 Os casos EV-UI01-005 a EV-UI01-009 são registros históricos da tentativa inicial e não substituem as execuções posteriores EV-UI01-010 a EV-UI01-018. EV-UI01-017 comprova compatibilidade conjunta em protótipo descartável e EV-UI01-016 repete o gate local reproduzivelmente.
+
+| Caso        | Comando ou verificação                                       | Resultado observado                                                | Estado TH-008 |
+| ----------- | ------------------------------------------------------------ | ------------------------------------------------------------------ | ------------- |
+| EV-UI02-001 | `npm run db:reset`                                           | Banco recreado; migration 20261219000001 aplicada; seed vazio      | APROVADO      |
+| EV-UI02-002 | `npm run db:test`                                            | pgTAP: 9 testes aprovados, replay, conflito, imutabilidade e RLS   | APROVADO      |
+| EV-UI02-003 | `npm run test`                                               | 2 arquivos, 3 testes Vitest aprovados                              | APROVADO      |
+| EV-UI02-004 | `npm run verify`                                             | formatação, lint, tipos, fronteiras, segredos, docs, testes, build | APROVADO      |
+| EV-UI02-005 | Probe HTTP local: tabela privada, RPC anon, RPC service_role | tabela 404; RPC anon 401; RPC service_role 200                     | APROVADO      |
+| EV-UI02-006 | `npm audit --audit-level=high`                               | 0 vulnerabilidades                                                 | APROVADO      |
+| EV-UI02-007 | `git status` e integridade dos 15 hashes                     | worktree versionado no branch UI-12-02; hashes aprovados           | APROVADO      |

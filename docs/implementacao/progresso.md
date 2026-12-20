@@ -7,3 +7,11 @@
 - Não antecipado: UI-12-02/03/04/05 e demais módulos; nenhuma migração de banco produzida.
 - Próxima ação disponível: iniciar UI-12-02 somente após decisão de uso, mantendo P02/P01/P04 independentes.
 - Auditoria final de encerramento: concluída em 2026-12-19; critérios locais satisfatórios, com CI remoto e homologação classificados como pendências externas não bloqueantes para UI-12-02.
+
+# UI-12-02 — Estado de implementação
+
+- Estado: **implementada e validada tecnicamente em ambiente local; P04/P08/P05/P09 permanecem abertos fora do escopo resolvido**.
+- Dependência de entrada: UI-12-01 incorporada na `main` e regressão local verde.
+- Implementado: migrations de schemas privados `srod_audit` e `srod_integration`; eventos, auditoria, outbox, consumo, idempotência; RPC privada e wrapper de servidor; RLS negada por padrão; contratos TypeScript serializáveis; testes SQL pgTAP e unitários.
+- Não implementado: ENT-015 e persistência de remessa/recebimento; tabelas de conta/sessão; auth; RLS autenticada por perfil; cursor/SSE; tarefas de relatório; entidades operacionais posteriores.
+- Próxima unidade disponível: UI-12-03, após resolver P04 para identidade/sessão e P01 para eventual fonte controvertida aplicável.

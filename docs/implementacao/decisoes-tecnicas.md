@@ -6,3 +6,5 @@
 - Verificadores de fronteira e segredo locais são controles preliminares, não substituem auditoria robusta, testes reais ou segurança do banco.
 - Sem lockfile falso ou registro de teste inventado; versão fixada somente após instalação e ensaio reais.
 - Auditoria final 2026-12-19: P08 da fundação foi comprovada pelos ensaios locais aplicáveis, mas a P08 global das unidades posteriores permanece aberta; CI remoto não bloqueia o início local da UI-12-02.
+- UI-12-02: identidade de conta não é inferida nesta migration; `conta_id` técnico permanece nulo até UI-12-03 vincular sessão. Wrapper RPC expõe somente service_role e tabelas privadas não são expostas pela Data API.
+- UI-12-02: não criar DDL para ENT-015, remessas, recebimentos ou saldos; P02 permanece fora da unidade.
