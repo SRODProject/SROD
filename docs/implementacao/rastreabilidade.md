@@ -13,3 +13,8 @@
 | UI-12-02 / AT-073 / CT-AT-07                | migration, supabase/tests/persistence_foundation.sql                       | tabelas privadas, RPC e dados diretos negados a anon                   |
 | UI-12-02 / CT-13-CORE-003/004 / CT-AT-06    | RPC e teste pgTAP                                                          | replay/hash conflitante e rollback transacional cobertos               |
 | UI-12-02 / TH-060 / TH-008                  | EV-UI02-001 a EV-UI02-007                                                  | estado técnico local aprovado; P04/P05/P08/P09 preservados             |
+| UI-12-03 / DOC-04 §3–4 / AT-072             | srod_identity.resolve_permission, perfil_permissao, ajuste_permissao       | negar por padrão, negação sobreposta e contexto servidor aplicados     |
+| UI-12-03 / DOC-06 ENT-052–061 / AT-071      | migration 20261220000001_ui1203_identity_access.sql                        | conta, perfil, escopo, ajuste e sessão persistidos                     |
+| UI-12-03 / AT-073 / CT-AT-07                | RLS e função pública restrita                                              | anon negado em contas, sessões, RPC e dados diretos                    |
+| UI-12-03 / CT-13-SEC-001–004 / TH-070       | supabase/tests/identity_access.sql                                         | perfil, sessão, revogação e ausência de privilégio anon testados       |
+| UI-12-03 / AT-070–074 / TH-072–074          | login/logout/recover/proxy.ts, Supabase Auth real local                    | login real, cookie SSR, logout e proteção anônima validados            |

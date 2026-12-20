@@ -15,3 +15,12 @@
 - Implementado: migrations de schemas privados `srod_audit` e `srod_integration`; eventos, auditoria, outbox, consumo, idempotência; RPC privada e wrapper de servidor; RLS negada por padrão; contratos TypeScript serializáveis; testes SQL pgTAP e unitários.
 - Não implementado: ENT-015 e persistência de remessa/recebimento; tabelas de conta/sessão; auth; RLS autenticada por perfil; cursor/SSE; tarefas de relatório; entidades operacionais posteriores.
 - Próxima unidade disponível: UI-12-03, após resolver P04 para identidade/sessão e P01 para eventual fonte controvertida aplicável.
+
+# UI-12-03 — Estado de implementação
+
+- Estado: **implementada e validada tecnicamente em ambiente local; P04 resolvida nas parcelas executáveis do provedor local; P05/P07/P08/P09 preservadas fora da conclusão local**.
+- Dependência de entrada: UI-12-01 e UI-12-02 incorporadas à base estável.
+- Implementado: contas, perfis, PER, ajustes, escopos, etapas autorizadas, sessões, sincronização Auth, login por nome/e-mail, recuperação genérica, logout, Proxy de proteção, RLS privada, RPC pública restrita e integração com idempotência/auditoria da UI-12-02.
+- Validado: pgTAP com identidade/perfil/sessão/revogação; login inválido/válido real no Supabase local; logout; redirecionamento de rota protegida; Vitest; build; lint; tipos; segredos; hashes.
+- Não implementado: interfaces administrativas completas, calendário/turnos, eventos/SSE e funcionalidades operacionais posteriores.
+- Próxima unidade disponível: UI-12-04 após conclusão desta auditoria; UI-12-05 depende ainda de UI-12-04 e UI-12-03.

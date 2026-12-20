@@ -34,3 +34,13 @@ Os casos EV-UI01-005 a EV-UI01-009 são registros históricos da tentativa inici
 | EV-UI02-005 | Probe HTTP local: tabela privada, RPC anon, RPC service_role | tabela 404; RPC anon 401; RPC service_role 200                     | APROVADO      |
 | EV-UI02-006 | `npm audit --audit-level=high`                               | 0 vulnerabilidades                                                 | APROVADO      |
 | EV-UI02-007 | `git status` e integridade dos 15 hashes                     | worktree versionado no branch UI-12-02; hashes aprovados           | APROVADO      |
+
+| Caso        | Comando ou verificação                            | Resultado observado                                                             | Estado TH-008 |
+| ----------- | ------------------------------------------------- | ------------------------------------------------------------------------------- | ------------- |
+| EV-UI03-001 | `npm run db:reset`                                | Migration UI-12-03 aplicada em banco limpo                                      | APROVADO      |
+| EV-UI03-002 | `npm run db:test`                                 | 21 testes pgTAP aprovados em identidade, persistência e segurança               | APROVADO      |
+| EV-UI03-003 | `npm run auth:seed`                               | três contas sintéticas COL/SUP/ADM criadas/reutilizadas; login real e sessão OK | APROVADO      |
+| EV-UI03-004 | Probes HTTP Next `/api/v1/auth/login`             | login inválido 401; login válido 200; logout 200                                | APROVADO      |
+| EV-UI03-005 | Proxy em `/srod/teste`                            | anon redirecionado 307 para `/acesso/login`; sessão revogada redirecionada      | APROVADO      |
+| EV-UI03-006 | `npm run test`                                    | 7 testes Vitest aprovados                                                       | APROVADO      |
+| EV-UI03-007 | `npm run verify` e `npm audit --audit-level=high` | formatação, lint, tipos, fronteiras, docs, build e 0 vulnerabilidades           | APROVADO      |

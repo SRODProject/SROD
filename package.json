@@ -22,6 +22,7 @@
     "db:stop": "npx supabase stop",
     "db:reset": "npx supabase db reset",
     "db:test": "npx supabase test db",
+    "auth:seed": "node scripts/seed-auth-local.mjs",
     "verify": "npm run format:check && npm run lint && npm run typecheck && npm run check:boundaries && npm run check:secrets && npm run check:docs && npm run test && npm run build"
   },
   "dependencies": {

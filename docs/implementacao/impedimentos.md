@@ -10,3 +10,8 @@
 - **UI-12-02/P05:** não bloqueia testes sintéticos locais; região, plano, PITR, RPO/RTO e capacidade produtiva permanecem pendentes.
 - **UI-12-02/P08:** persistência local comprovada por reset limpo, pgTAP, contrato TS, build e auditorias; casos posteriores de concorrência/carga/recuperação permanecem abertos.
 - **UI-12-02/P09:** não aplicável; nenhum dado real, homologação ou implantação foi usado.
+
+- **UI-12-03/P04:** resolvida localmente em Auth/RLS/sessão/revogação; resta apenas comprovação externa institucional de provedor, senha, capacidade e plano conforme P05/P09.
+- **UI-12-03/P01:** não bloqueia esta parcela; DOC-04 já é consultado como fonte de PER da unidade.
+- **UI-12-03/P05/P07/P09:** não bloqueiam testes sintéticos locais; permanecem para homologação, produção, fidelidade histórica e dados reais.
+- **UI-12-03/P08:** validações locais concluídas para identidade/acesso; carga, concorrência ampliada e browser Safari real permanecem para UI-12-14.
