@@ -7,3 +7,5 @@ export * from './Select';
 export * from './Feedback';
 export * from './Overlays';
 export * from './Tabs';
+export * from './Additional';
+export * from './Structures';

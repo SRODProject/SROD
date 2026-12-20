@@ -159,6 +159,123 @@ input:focus-visible {
 .srod-switch input:checked + .srod-switch__track .srod-switch__thumb {
   transform: translateX(16px);
 }
+.srod-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.srod-combobox {
+  position: relative;
+}
+.srod-combobox__list {
+  position: absolute;
+  z-index: var(--z-dropdown);
+  width: 100%;
+  max-height: 16rem;
+  overflow: auto;
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+.srod-combobox__list button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  text-align: left;
+  min-height: 44px;
+  cursor: pointer;
+}
+.srod-radio-group {
+  border: 0;
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+}
+.srod-radio-group label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+}
+.srod-avatar {
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  font-weight: 600;
+}
+.srod-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.srod-divider {
+  border: 0;
+  background: var(--color-border);
+}
+.srod-divider--horizontal {
+  width: 100%;
+  height: 1px;
+}
+.srod-divider--vertical {
+  width: 1px;
+  height: 100%;
+}
+.srod-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.srod-loading__indicator {
+  display: inline-block;
+  border: 2px solid var(--color-surface-container-high);
+  border-top-color: var(--color-secondary);
+  border-radius: 50%;
+  animation: srod-spin var(--motion-duration-fast) linear infinite;
+}
+@keyframes srod-spin {
+  to {
+    transform: rotate(360deg);
+  }
+  :root[data-motion='reduced'] .srod-loading__indicator,
+  :root[data-motion='off'] .srod-loading__indicator,
+  :root[data-motion='reduced'] .srod-tooltip__content,
+  :root[data-motion='off'] .srod-tooltip__content {
+    animation: none;
+    transition: none;
+  }
+}
+.srod-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+.srod-tooltip__content {
+  position: absolute;
+  z-index: var(--z-tooltip);
+  left: 50%;
+  bottom: calc(100% + var(--space-2));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 16rem;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-container-highest);
+  color: var(--color-text-primary);
+  padding: var(--space-2);
+  box-shadow: var(--shadow-md);
+}
+.srod-tooltip:hover .srod-tooltip__content,
+.srod-tooltip:focus-within .srod-tooltip__content {
+  opacity: 1;
+}
 .srod-switch input:focus-visible + .srod-switch__track {
   outline: var(--focus-ring-width) solid var(--focus-ring-color);
   outline-offset: var(--focus-ring-offset);
@@ -252,6 +369,52 @@ input:focus-visible {
   border-bottom-color: var(--color-secondary);
   color: var(--color-secondary);
   font-weight: 600;
+}
+.srod-pagination,
+.srod-toolbar,
+.srod-bulk-selection {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.srod-pagination {
+  justify-content: space-between;
+}
+.srod-toolbar {
+  justify-content: space-between;
+  min-height: 44px;
+}
+.srod-card,
+.srod-metric-card,
+.srod-container {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  padding: var(--panel-padding);
+  box-shadow: var(--shadow-xs);
+}
+.srod-metric-card {
+  display: grid;
+  gap: var(--space-2);
+}
+.srod-metric-card strong {
+  font-size: var(--text-display-lg);
+  font-variant-numeric: tabular-nums;
+}
+.srod-container header,
+.srod-card header,
+.srod-modal header,
+.srod-drawer header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.srod-bulk-selection {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  background: var(--color-surface-container);
 }
 .srod-empty,
 .srod-error-state {
